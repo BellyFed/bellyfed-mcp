@@ -2,9 +2,15 @@
 
 BellyFed implements standard MCP Streamable HTTP with OAuth 2.1 (PKCE S256) and RFC 7591 Dynamic Client Registration.
 
+## One-click install (Cursor & VS Code)
+
+- [Install in Cursor](https://cursor.com/en/install-mcp?name=bellyfed&config=eyJ1cmwiOiJodHRwczovL21jcC5iZWxseWZlZC5jb20vbWNwIn0%3D)
+- [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D)
+- [Install in VS Code Insiders](https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders)
+
 ## Standard MCP JSON (`.mcp.json`)
 
-Works in Cursor, Antigravity, VS Code, Windsurf, and other hosts that support remote Streamable HTTP MCP servers:
+Works in Cursor (`~/.cursor/mcp.json`), Antigravity, Windsurf, and other hosts that support remote Streamable HTTP MCP servers:
 
 ```json
 {
@@ -22,6 +28,19 @@ Some hosts expect `"type": "http"` instead of `"type": "streamable-http"`:
 ```json
 {
   "mcpServers": {
+    "bellyfed": {
+      "type": "http",
+      "url": "https://mcp.bellyfed.com/mcp"
+    }
+  }
+}
+```
+
+## VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
     "bellyfed": {
       "type": "http",
       "url": "https://mcp.bellyfed.com/mcp"

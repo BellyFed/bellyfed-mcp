@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bellyfed-mcp",
+  "owner": {
+    "name": "BellyFed",
+    "url": "https://www.bellyfed.com/"
+  },
+  "plugins": [
+    {
+      "name": "bellyfed",
+      "description": "Connect Claude to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth.",
+      "author": {
+        "name": "BellyFed"
+      },
+      "source": "./plugins/bellyfed",
+      "category": "productivity"
+    }
+  ]
+}

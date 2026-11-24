@@ -14,7 +14,7 @@ BellyFed works with **Claude.ai**, **Claude Desktop**, and **Claude Code**.
 
 ## Claude Code (CLI)
 
-Add the remote HTTP MCP server:
+### Option 1: Direct MCP server
 
 ```bash
 claude mcp add --transport http --scope user bellyfed https://mcp.bellyfed.com/mcp
@@ -28,9 +28,18 @@ Check status at any time:
 claude mcp list
 ```
 
+### Option 2: Claude Code Plugin (MCP + shared skill)
+
+Install the plugin bundle so Claude Code also loads BellyFed's review, confirmation, and Undo skill:
+
+```bash
+claude plugin marketplace add ming0627/bellyfed-mcp
+claude plugin install bellyfed@bellyfed-mcp
+```
+
 ### Fixed callback port fallback
 
-If your Claude Code setup or an older server build requires a fixed local callback port, add `--callback-port 8787`:
+If an older setup requires a fixed local callback port, add `--callback-port 8787`:
 
 ```bash
 claude mcp add --transport http --scope user --callback-port 8787 bellyfed https://mcp.bellyfed.com/mcp

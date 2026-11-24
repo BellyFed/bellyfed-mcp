@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bellyfed/mcp",
+  "title": "BellyFed",
+  "description": "Connect AI assistants to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth.",
+  "repository": {
+    "url": "https://github.com/ming0627/bellyfed-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.bellyfed.com/help/connected-apps",
+  "icons": [
+    {
+      "src": "https://app.bellyfed.com/assets/brand/identity/bellyfed-logo.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.bellyfed.com/mcp"
+    }
+  ]
+}

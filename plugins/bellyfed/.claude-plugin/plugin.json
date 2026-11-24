@@ -1,0 +1,11 @@
+{
+  "name": "bellyfed",
+  "version": "1.0.0",
+  "description": "Connect your AI assistant to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth.",
+  "author": {
+    "name": "BellyFed",
+    "url": "https://www.bellyfed.com/"
+  },
+  "homepage": "https://www.bellyfed.com/help/connected-apps",
+  "mcpServers": "./.mcp.json"
+}

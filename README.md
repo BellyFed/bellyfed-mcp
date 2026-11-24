@@ -1,62 +1,211 @@
-# BellyFed MCP Connector
+<p align="center">
+  <img src="assets/logo.png" alt="BellyFed" width="72" height="72" />
+</p>
 
-Connect your AI assistant to your BellyFed account over Streamable HTTP and OAuth 2.1.
+<h1 align="center">BellyFed MCP</h1>
 
-## Connector URL
+<p align="center">
+  Connect AI assistants to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth 2.1.
+</p>
+
+<p align="center">
+  <a href="https://mcp.bellyfed.com/ready"><img src="https://img.shields.io/badge/MCP-Streamable_HTTP-0f172a?style=flat-square" alt="MCP Streamable HTTP" /></a>
+  <a href="https://www.bellyfed.com/help/connected-apps"><img src="https://img.shields.io/badge/Auth-OAuth_2.1_%2B_PKCE-16a34a?style=flat-square" alt="OAuth 2.1 + PKCE" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <a href="https://cursor.com/en/install-mcp?name=bellyfed&config=eyJ1cmwiOiJodHRwczovL21jcC5iZWxseWZlZC5jb20vbWNwIn0%3D"><img src="https://img.shields.io/badge/Cursor-Install_Server-000000?style=flat-square" alt="Install in Cursor" /></a>
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square" alt="Install in VS Code" /></a>
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square" alt="Install in VS Code Insiders" /></a>
+</p>
+
+---
+
+## Remote MCP endpoint
 
 ```text
 https://mcp.bellyfed.com/mcp
 ```
 
-No API key or static token is needed. BellyFed uses OAuth 2.1 with PKCE and Dynamic Client Registration. You sign in to your BellyFed account, review every requested permission, and approve only what you want.
+BellyFed runs a hosted **Streamable HTTP** MCP server with **OAuth 2.1 (PKCE S256)** and **RFC 7591 Dynamic Client Registration**. No API key, static token, or local server is required.
 
-## Quick setup by assistant
+> [!NOTE]
+> You need an active BellyFed account before approving a connection. Joining the waitlist alone does not create an account. You can review or revoke any connected assistant at any time at [Connected Apps](https://app.bellyfed.com/settings/connected-apps).
 
-| Assistant | How to connect | Guide |
-| --- | --- | --- |
-| **ChatGPT** | Add custom connector `https://mcp.bellyfed.com/mcp` with OAuth | [ChatGPT guide](docs/clients/chatgpt.md) |
-| **Codex** | `codex mcp add bellyfed --url https://mcp.bellyfed.com/mcp` then `codex mcp login bellyfed` | [Codex guide](docs/clients/codex.md) |
-| **Claude.ai / Claude Desktop** | Add custom connector `https://mcp.bellyfed.com/mcp` | [Claude guide](docs/clients/claude.md) |
-| **Claude Code** | `claude mcp add --transport http bellyfed https://mcp.bellyfed.com/mcp` | [Claude guide](docs/clients/claude.md) |
-| **Grok / Grok CLI** | Add `https://mcp.bellyfed.com/mcp` as a custom connector or HTTP MCP server | [Grok guide](docs/clients/grok.md) |
-| **OpenCode** | `opencode mcp add --url https://mcp.bellyfed.com/mcp bellyfed` then `opencode mcp auth bellyfed` | [OpenCode guide](docs/clients/opencode.md) |
-| **Cursor, Antigravity, VS Code & other MCP clients** | Point Streamable HTTP transport to `https://mcp.bellyfed.com/mcp` | [Other clients](docs/clients/other-clients.md) |
+## Use cases
 
-## What a connected assistant can do
+- **Review and check itineraries:** list saved trips, read day-by-day summaries, check a pasted plan for travel hours and pacing, or ask questions about a saved trip.
+- **Coordinate shared trips:** add, move, or reorder stops, update shared prep lists, and undo recent changes safely.
+- **Track trip spending:** read trip spending summaries and log or undo reviewed trip expenses.
+- **Save private food records:** identify exact restaurant branches, review your own dish verdict, note, and photo, save privately, and undo if needed.
+- **Search places and dishes:** look up verified places and dishes without leaving your chat.
 
-Your assistant can use only the permissions you approve on the BellyFed consent screen:
+## Quick setup
 
-- **Trips:** list saved trips, read trip summaries, ask questions about a trip, check an itinerary, draft and create trips (after your confirmation), and update trip stops or shared prep lists with Undo.
-- **Trip spending:** read trip spending summaries and record reviewed trip expenses with Undo.
-- **Private food records:** search restaurant branches, read your private food records and photos, and save reviewed private verdicts, notes, and photos with Undo.
-- **Places and dishes:** search public places and dishes.
-- **Profile:** read your display profile.
+### ChatGPT
 
-### What it can never do
+Add `https://mcp.bellyfed.com/mcp` as a custom OAuth connector in **Settings → Apps & Connectors**. See the [ChatGPT guide](docs/clients/chatgpt.md).
 
-- Make payments.
-- Publish anything publicly for you.
-- Use a permission you did not approve.
+### Codex
 
-## Requirements
+```bash
+codex mcp add bellyfed --url https://mcp.bellyfed.com/mcp
+codex mcp login bellyfed
+```
 
-- You need an active BellyFed account before connecting. Joining the waitlist alone does not create an account.
-- You can inspect or revoke any connected assistant at any time at [Connected Apps](https://app.bellyfed.com/settings/connected-apps). Revoking access blocks the assistant's next request right away while keeping everything saved in BellyFed.
+See the [Codex guide](docs/clients/codex.md) for `--scopes`, `config.toml`, and Codex desktop plugin notes.
 
-## What is in this repository
+### Claude (Claude.ai, Claude Desktop, Claude Code)
 
-BellyFed runs the hosted MCP server at `https://mcp.bellyfed.com/mcp`. This repository holds the public connector kit:
+- **Claude.ai / Claude Desktop:** open **Settings → Connectors → Add custom connector** and enter `https://mcp.bellyfed.com/mcp`.
+- **Claude Code CLI:**
 
-- `.mcp.json` — standard Streamable HTTP server descriptor.
-- `plugin.json` — portable agent plugin manifest.
-- `skills/bellyfed/SKILL.md` — shared assistant instructions for safe reviews, confirmations, retries, and Undo.
-- `assets/logo.png` — BellyFed icon for compatible plugin hosts.
-- `docs/clients/` — tested connection steps for each supported assistant.
-- `docs/troubleshooting.md` — OAuth discovery details, scopes, local callbacks, and recovery steps.
+```bash
+claude mcp add --transport http --scope user bellyfed https://mcp.bellyfed.com/mcp
+```
 
-## Help and policies
+- **Claude Code Plugin Marketplace (includes shared skill):**
+
+```bash
+claude plugin marketplace add ming0627/bellyfed-mcp
+claude plugin install bellyfed@bellyfed-mcp
+```
+
+See the [Claude guide](docs/clients/claude.md).
+
+### Grok (Grok.com, Grok CLI, Grok Bot)
+
+- **Grok.com:** add `https://mcp.bellyfed.com/mcp` under **Connectors**.
+- **Grok CLI:**
+
+```bash
+grok mcp add --transport http bellyfed https://mcp.bellyfed.com/mcp
+```
+
+See the [Grok guide](docs/clients/grok.md) for Grok Bot and `mcp-remote` bridge instructions.
+
+### OpenCode
+
+```bash
+opencode mcp add --global --url https://mcp.bellyfed.com/mcp bellyfed
+opencode mcp auth bellyfed
+```
+
+See the [OpenCode guide](docs/clients/opencode.md) for `opencode.json` setup.
+
+### Cursor, VS Code, Antigravity & other MCP clients
+
+Click one of the install buttons above, or add this standard MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "bellyfed": {
+      "type": "streamable-http",
+      "url": "https://mcp.bellyfed.com/mcp"
+    }
+  }
+}
+```
+
+See [Other clients](docs/clients/other-clients.md) for Cursor Plugin Marketplace, VS Code `.vscode/mcp.json`, and `mcp-remote` fallback for stdio-only clients.
+
+## Security and privacy
+
+- **Explicit OAuth consent:** every requested permission is shown on `app.bellyfed.com/connect-app` before access is granted.
+- **Hard limits enforced server-side:** connected assistants can never make payments, publish public posts on your behalf, or call permissions you did not approve.
+- **Reviewed writes and Undo:** trip creation, trip expenses, and private food records use server-issued review tokens, explicit confirmation, idempotent retry safety, and Undo.
+- **Instant revocation:** disconnect any assistant at [Connected Apps](https://app.bellyfed.com/settings/connected-apps); its next request is refused immediately while your saved BellyFed data stays intact.
+
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## Available tools
+
+Tool availability follows the OAuth scopes you approve.
+
+### Trips & itinerary checks
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `get_my_trips` | Read | `bellyfed.trips.read` | List your saved trips |
+| `get_trip_summary` | Read | `bellyfed.trips.read` | Summarize itinerary days, places, and nonfinancial activity |
+| `check_itinerary` | Read | `bellyfed.trips.read` | Check a pasted plan or saved trip for nights, travel hours, pacing, and spend |
+| `ask_trip` | Read (AI) | `bellyfed.trips.read` | Ask a question about a saved trip and its prep list |
+| `draft_trip_plan` | Preview | `bellyfed.trips.generate` | Draft a new trip plan for review before generation |
+| `apply_trip_plan` | Write (reviewed) | `bellyfed.trips.generate` | Start trip generation after explicit confirmation |
+| `get_trip_creation_status` | Read | `bellyfed.trips.read` | Check status of a reviewed trip creation request |
+| `get_trip_generation_status` | Read | `bellyfed.trips.read` | Check progress of an active itinerary generation job |
+
+### Trip stops & shared prep lists
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `get_trip_prep_list` | Read | `bellyfed.trips.read` | Read a trip's shared prep list |
+| `add_prep_item` | Write (Undo) | `bellyfed.trips.write` | Add an item to a trip's shared prep list |
+| `claim_prep_item` | Write (Undo) | `bellyfed.trips.write` | Claim a shared prep list item |
+| `set_prep_item_status` | Write (Undo) | `bellyfed.trips.write` | Mark a shared prep list item ready or pending |
+| `add_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Add a stop to a trip day |
+| `move_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Move a stop to another day or time slot |
+| `reorder_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Reorder stops within a trip day |
+| `undo_trip_change` | Write | `bellyfed.trips.write` | Undo a recent prep list or itinerary stop change |
+
+### Trip spending
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `get_trip_spending` | Read | `bellyfed.wallet.read` | Read trip spending summary |
+| `draft_trip_expense` | Preview | `bellyfed.wallet.write` | Preview a new trip expense before saving |
+| `apply_trip_expense` | Write (reviewed) | `bellyfed.wallet.write` | Save or undo a reviewed trip expense |
+| `draft_trip_expense_undo` | Preview | `bellyfed.wallet.write` | Preview undoing a recent trip expense |
+| `get_trip_spending_action_status` | Read | `bellyfed.wallet.read` | Check status of a spending action |
+
+### Private food records
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `search_vouch_places` | Read | `bellyfed.vouches.read` | Resolve an exact restaurant branch before saving |
+| `get_my_food_vouches` | Read | `bellyfed.vouches.read` | List your private food records |
+| `get_private_vouch_photo` | Read | `bellyfed.vouches.read` | Retrieve the attached photo for a private food record |
+| `get_vouch_action_status` | Read | `bellyfed.vouches.read` | Check status of a private food action |
+| `get_vouch_web_handoff` | Read | `bellyfed.vouches.read` | Get a private preview link in BellyFed |
+| `draft_private_vouch` | Preview | `bellyfed.vouches.private.write` | Preview a private food verdict, note, or photo edit |
+| `apply_private_vouch` | Write (reviewed) | `bellyfed.vouches.private.write` | Save a reviewed private food record |
+| `prepare_private_vouch_photo` | Write | `bellyfed.vouches.private.write` | Prepare an original food photo attachment |
+| `undo_private_vouch` | Write | `bellyfed.vouches.private.write` | Undo a recent private food save |
+
+### Places, dishes & profile
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `search_places` | Read | `bellyfed.places.read` | Search attractions, stays, restaurants, and shops |
+| `search_dishes` | Read | `bellyfed.places.read` | Search dishes by name, cuisine, or city |
+| `get_user_profile` | Read | `bellyfed.profile.read` | Read your display profile |
+
+## Repository layout
+
+```text
+.
+├── server.json                       # Official MCP Registry manifest
+├── .mcp.json                         # Standard Streamable HTTP MCP config
+├── plugin.json                       # Portable agent plugin manifest
+├── .claude-plugin/marketplace.json   # Claude Code plugin marketplace descriptor
+├── .cursor-plugin/marketplace.json   # Cursor plugin marketplace descriptor
+├── plugins/bellyfed/                 # Self-contained plugin bundle (MCP + skill)
+├── skills/bellyfed/SKILL.md          # Shared assistant usage & safety skill
+├── assets/logo.png                   # BellyFed icon
+├── docs/
+│   ├── clients/                      # Per-assistant setup guides
+│   └── troubleshooting.md            # OAuth discovery, callbacks, scopes, recovery
+├── SECURITY.md
+├── SUPPORT.md
+└── LICENSE
+```
+
+## Links
 
 - Help page: https://www.bellyfed.com/help/connected-apps
-- Manage connections: https://app.bellyfed.com/settings/connected-apps
+- Manage connected apps: https://app.bellyfed.com/settings/connected-apps
 - Privacy policy: https://www.bellyfed.com/privacy
 - Terms of service: https://www.bellyfed.com/terms
+- Support: [SUPPORT.md](SUPPORT.md)

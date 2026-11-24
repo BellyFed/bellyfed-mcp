@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bellyfed": {
+      "type": "streamable-http",
+      "url": "https://mcp.bellyfed.com/mcp"
+    }
+  }
+}
