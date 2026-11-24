@@ -4,7 +4,7 @@
   "title": "BellyFed",
   "description": "Connect AI assistants to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth.",
   "repository": {
-    "url": "https://github.com/ming0627/bellyfed-mcp",
+    "url": "https://github.com/BellyFed/bellyfed-mcp",
     "source": "github"
   },
   "websiteUrl": "https://www.bellyfed.com/help/connected-apps",

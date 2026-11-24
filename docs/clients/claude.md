@@ -33,7 +33,7 @@ claude mcp list
 Install the plugin bundle so Claude Code also loads BellyFed's review, confirmation, and Undo skill:
 
 ```bash
-claude plugin marketplace add ming0627/bellyfed-mcp
+claude plugin marketplace add BellyFed/bellyfed-mcp
 claude plugin install bellyfed@bellyfed-mcp
 ```
 

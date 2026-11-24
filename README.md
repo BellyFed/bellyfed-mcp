@@ -68,7 +68,7 @@ claude mcp add --transport http --scope user bellyfed https://mcp.bellyfed.com/m
 - **Claude Code Plugin Marketplace (includes shared skill):**
 
 ```bash
-claude plugin marketplace add ming0627/bellyfed-mcp
+claude plugin marketplace add BellyFed/bellyfed-mcp
 claude plugin install bellyfed@bellyfed-mcp
 ```
 
