@@ -13,6 +13,8 @@ https://mcp.bellyfed.com/mcp
 
 BellyFed recognizes Grok's OAuth callback (`https://grok.com/connectors-oauth-exchange-code`) as a first-class connector family.
 
+Grok asks for every BellyFed permission at once, including changing trips and recording spending. BellyFed's page lists each one before you approve. After that, BellyFed shows as **Connected** under **Connect Apps → Custom**.
+
 ## Grok CLI
 
 Add BellyFed as a Streamable HTTP server:
@@ -21,12 +23,16 @@ Add BellyFed as a Streamable HTTP server:
 grok mcp add --transport http bellyfed https://mcp.bellyfed.com/mcp
 ```
 
+Sign in: open Grok, run `/mcps` (or `/connectors`), select **bellyfed**, and press `i`. Approve on BellyFed's page in your browser.
+
 Verify the entry:
 
 ```bash
 grok mcp list
 grok mcp doctor bellyfed
 ```
+
+A healthy connection reports "handshake OK" and 35 tools.
 
 Or add it directly to `~/.grok/config.toml`:
 

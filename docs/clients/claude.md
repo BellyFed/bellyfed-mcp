@@ -1,16 +1,17 @@
 # Connect BellyFed to Claude
 
-BellyFed works with **Claude.ai**, **Claude Desktop**, and **Claude Code**.
+BellyFed works with **Claude.ai** and **Claude Code**. The **Claude desktop app** cannot finish BellyFed sign-in yet: BellyFed does not yet accept the address the desktop app returns to after sign-in. A fix is in progress. Until it ships, use Claude.ai in your browser or Claude Code in a terminal.
 
-## Claude.ai and Claude Desktop
+## Claude.ai
 
-1. Open **Settings → Connectors** in Claude.
-2. Select **Add custom connector**.
-3. Enter:
+1. Open **Plugins** in Claude, select **Add**, then **Add custom connector**.
+2. Enter:
    - **Name:** `BellyFed`
-   - **Remote MCP server URL:** `https://mcp.bellyfed.com/mcp`
-4. Click **Connect**.
-5. Sign in to your BellyFed account, review the permissions, and select **Approve**.
+   - **MCP server URL:** `https://mcp.bellyfed.com/mcp`
+3. Select **Continue**. Claude detects BellyFed's sign-in by itself; keep **Sign in now** and **Register automatically**.
+4. Select **Add**, sign in to your BellyFed account, review the permissions, and select **Approve**.
+
+The first connection asks only to search places and dishes. The first time you ask about your trips, Claude shows **Allow additional access to continue**. Select **Reconnect** and approve trip reading on BellyFed's page.
 
 ## Claude Code (CLI)
 
@@ -20,7 +21,7 @@ BellyFed works with **Claude.ai**, **Claude Desktop**, and **Claude Code**.
 claude mcp add --transport http --scope user bellyfed https://mcp.bellyfed.com/mcp
 ```
 
-Then run `/mcp` inside Claude Code (or authenticate when prompted), sign in to BellyFed, review the permissions, and select **Approve**.
+Then run `/mcp` inside Claude Code, or run `claude mcp login bellyfed` in a terminal. Sign in to BellyFed, review the permissions, and select **Approve**. Claude Code asks for every BellyFed permission at once.
 
 Check status at any time:
 

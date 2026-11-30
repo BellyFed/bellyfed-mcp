@@ -38,7 +38,9 @@ opencode mcp list
 }
 ```
 
-### Optional: request specific scopes upfront
+### Required: ask for trip access when you sign in
+
+OpenCode asks only for the permission BellyFed names first, which is place search. Without the `scope` line below, every trip question fails with "Insufficient scope". Add the line before you run `opencode mcp auth bellyfed`. If OpenCode was already running when you edited the file, sign in with `opencode mcp auth --standalone bellyfed` so the new line is used.
 
 ```json
 {
@@ -48,7 +50,7 @@ opencode mcp list
         "type": "remote",
         "url": "https://mcp.bellyfed.com/mcp",
         "oauth": {
-          "scope": "bellyfed.profile.read bellyfed.trips.read bellyfed.places.read"
+          "scope": "bellyfed.profile.read bellyfed.trips.read bellyfed.places.read bellyfed.wallet.read"
         }
       }
     }

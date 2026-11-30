@@ -20,6 +20,8 @@
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square" alt="Install in VS Code Insiders" /></a>
 </p>
 
+Checked on 1 December 2026 with real sign-ins and reads: ChatGPT, Claude.ai, Claude Code, Codex, Grok (grok.com and Grok CLI) and OpenCode. The Claude desktop app cannot finish sign-in yet; a fix is in progress. Cursor and VS Code are not checked yet.
+
 ---
 
 ## Remote MCP endpoint
@@ -58,7 +60,7 @@ See the [Codex guide](docs/clients/codex.md) for `--scopes`, `config.toml`, and 
 
 ### Claude (Claude.ai, Claude Desktop, Claude Code)
 
-- **Claude.ai / Claude Desktop:** open **Settings → Connectors → Add custom connector** and enter `https://mcp.bellyfed.com/mcp`.
+- **Claude.ai:** open **Plugins → Add → Add custom connector** and enter `https://mcp.bellyfed.com/mcp`. The Claude desktop app cannot finish BellyFed sign-in yet.
 - **Claude Code CLI:**
 
 ```bash
@@ -92,7 +94,7 @@ opencode mcp add --global --url https://mcp.bellyfed.com/mcp bellyfed
 opencode mcp auth bellyfed
 ```
 
-See the [OpenCode guide](docs/clients/opencode.md) for `opencode.json` setup.
+Before you sign in, add the `scope` line from the [OpenCode guide](docs/clients/opencode.md); without it OpenCode can only search places.
 
 ### Cursor, VS Code, Antigravity & other MCP clients
 
