@@ -42,7 +42,7 @@ url = "https://mcp.bellyfed.com/mcp"
 enabled = true
 ```
 
-## Grok Bot and custom agent runtimes
+## Other bot runtimes
 
 Any bot runtime that implements MCP Streamable HTTP plus OAuth 2.1 (PKCE + Dynamic Client Registration) can connect directly to `https://mcp.bellyfed.com/mcp` using an HTTPS callback or a loopback callback (`http://127.0.0.1:<port>/...`, `http://[::1]:<port>/...`, or `http://localhost:<port>/...`).
 

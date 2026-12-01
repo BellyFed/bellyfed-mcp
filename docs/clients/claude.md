@@ -1,6 +1,6 @@
 # Connect BellyFed to Claude
 
-BellyFed works with **Claude.ai** and **Claude Code**. The **Claude desktop app** cannot finish BellyFed sign-in yet: BellyFed does not yet accept the address the desktop app returns to after sign-in. A fix is in progress. Until it ships, use Claude.ai in your browser or Claude Code in a terminal.
+BellyFed works with **Claude.ai**, **Claude Code** and the **Claude desktop app's Code tab**.
 
 ## Claude.ai
 
@@ -45,6 +45,14 @@ If an older setup requires a fixed local callback port, add `--callback-port 878
 ```bash
 claude mcp add --transport http --scope user --callback-port 8787 bellyfed https://mcp.bellyfed.com/mcp
 ```
+
+## Claude desktop app (Code tab)
+
+The Code tab uses the same MCP servers as Claude Code.
+
+1. Add BellyFed with the Claude Code command above, or ask Claude in a Code session to add it.
+2. Type `/mcp` in a Code session, select `bellyfed`, and sign in.
+3. Your browser opens BellyFed. Sign in, review the permissions, and select **Approve**. Then go back to the app.
 
 ## Notes
 
