@@ -11,7 +11,7 @@
 - [ChatGPT](docs/clients/chatgpt.md)
 - [Codex](docs/clients/codex.md)
 - [Claude (Claude.ai, Claude Desktop, Claude Code)](docs/clients/claude.md)
-- [Grok (Grok.com, Grok CLI, Grok Bot)](docs/clients/grok.md)
+- [Grok (Grok.com, Grok CLI)](docs/clients/grok.md)
 - [OpenCode](docs/clients/opencode.md)
 - [Cursor, Antigravity, VS Code & other MCP clients](docs/clients/other-clients.md)
 

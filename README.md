@@ -20,7 +20,7 @@
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square" alt="Install in VS Code Insiders" /></a>
 </p>
 
-Checked on 1 December 2026 with real sign-ins and reads: ChatGPT, Claude.ai, Claude Code, Codex, Grok (grok.com and Grok CLI) and OpenCode. The Claude desktop app cannot finish sign-in yet; a fix is in progress. Cursor and VS Code are not checked yet.
+Checked on 1 December 2026 with real sign-ins and reads: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI) and OpenCode. Cursor and VS Code are not checked yet.
 
 ---
 
@@ -60,7 +60,8 @@ See the [Codex guide](docs/clients/codex.md) for `--scopes`, `config.toml`, and 
 
 ### Claude (Claude.ai, Claude Desktop, Claude Code)
 
-- **Claude.ai:** open **Plugins → Add → Add custom connector** and enter `https://mcp.bellyfed.com/mcp`. The Claude desktop app cannot finish BellyFed sign-in yet.
+- **Claude.ai:** open **Plugins → Add → Add custom connector** and enter `https://mcp.bellyfed.com/mcp`.
+- **Claude desktop app, Code tab:** add BellyFed with the Claude Code command below, then type `/mcp` in a Code session and sign in.
 - **Claude Code CLI:**
 
 ```bash
@@ -76,7 +77,7 @@ claude plugin install bellyfed@bellyfed-mcp
 
 See the [Claude guide](docs/clients/claude.md).
 
-### Grok (Grok.com, Grok CLI, Grok Bot)
+### Grok (Grok.com, Grok CLI)
 
 - **Grok.com:** add `https://mcp.bellyfed.com/mcp` under **Connectors**.
 - **Grok CLI:**
@@ -85,7 +86,7 @@ See the [Claude guide](docs/clients/claude.md).
 grok mcp add --transport http bellyfed https://mcp.bellyfed.com/mcp
 ```
 
-See the [Grok guide](docs/clients/grok.md) for Grok Bot and `mcp-remote` bridge instructions.
+See the [Grok guide](docs/clients/grok.md) for other bot runtimes and `mcp-remote` bridge instructions.
 
 ### OpenCode
 
