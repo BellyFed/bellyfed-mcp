@@ -11,7 +11,7 @@ BellyFed works with **Claude.ai**, **Claude Code** and the **Claude desktop app'
 3. Select **Continue**. Claude detects BellyFed's sign-in by itself; keep **Sign in now** and **Register automatically**.
 4. Select **Add**, sign in to your BellyFed account, review the permissions, and select **Approve**.
 
-The first connection asks only to search places and dishes. The first time you ask about your trips, Claude shows **Allow additional access to continue**. Select **Reconnect** and approve trip reading on BellyFed's page.
+The first connection may ask only to search places and dishes. If Claude later shows **Allow additional access to continue** and **Reconnect** does not open BellyFed's page, remove BellyFed under **Settings → Connectors**, add it again, and approve trip reading on BellyFed's page.
 
 ## Claude Code (CLI)
 
