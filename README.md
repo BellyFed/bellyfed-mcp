@@ -20,7 +20,7 @@
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square" alt="Install in VS Code Insiders" /></a>
 </p>
 
-Checked on 1 December 2026 with real sign-ins and reads: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI) and OpenCode. Cursor and VS Code are not checked yet.
+Checked on 1 December 2026 with real sign-ins and reads: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI) and OpenCode. Google Gemini CLI, Cursor, VS Code, and Antigravity are packaged and not checked yet.
 
 ---
 
@@ -88,6 +88,16 @@ grok mcp add --transport http bellyfed https://mcp.bellyfed.com/mcp
 
 See the [Grok guide](docs/clients/grok.md) for other bot runtimes and `mcp-remote` bridge instructions.
 
+### Google Gemini CLI
+
+Install the extension directly from GitHub:
+
+```bash
+gemini extensions install https://github.com/BellyFed/bellyfed-mcp
+```
+
+Then run `/mcp auth bellyfed` inside Gemini CLI to sign in. See the [Gemini CLI guide](docs/clients/gemini.md) for direct `gemini mcp add` and `settings.json` (`httpUrl`) setup.
+
 ### OpenCode
 
 ```bash
@@ -136,7 +146,8 @@ Tool availability follows the OAuth scopes you approve.
 | `check_itinerary` | Read | `bellyfed.trips.read` | Check a pasted plan or saved trip for nights, travel hours, pacing, and spend |
 | `ask_trip` | Read (AI) | `bellyfed.trips.read` | Ask a question about a saved trip and its prep list |
 | `draft_trip_plan` | Preview | `bellyfed.trips.generate` | Draft a new trip plan for review before generation |
-| `apply_trip_plan` | Write (reviewed) | `bellyfed.trips.generate` | Start trip generation after explicit confirmation |
+| `draft_checked_trip` | Preview | `bellyfed.trips.generate` | Prepare a private trip review from a pasted plan checked with `check_itinerary` |
+| `apply_trip_plan` | Write (reviewed) | `bellyfed.trips.generate` | Start trip generation or save a reviewed checked plan after explicit confirmation |
 | `get_trip_creation_status` | Read | `bellyfed.trips.read` | Check status of a reviewed trip creation request |
 | `get_trip_generation_status` | Read | `bellyfed.trips.read` | Check progress of an active itinerary generation job |
 
@@ -151,6 +162,7 @@ Tool availability follows the OAuth scopes you approve.
 | `add_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Add a stop to a trip day |
 | `move_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Move a stop to another day or time slot |
 | `reorder_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Reorder stops within a trip day |
+| `apply_itinerary_day` | Write (Undo) | `bellyfed.trips.write` | Apply one accepted re-paced day from `check_itinerary` to a saved trip |
 | `undo_trip_change` | Write | `bellyfed.trips.write` | Undo a recent prep list or itinerary stop change |
 
 ### Trip spending
@@ -190,6 +202,8 @@ Tool availability follows the OAuth scopes you approve.
 ```text
 .
 ├── server.json                       # Official MCP Registry manifest
+├── gemini-extension.json             # Google Gemini CLI extension manifest
+├── GEMINI.md                         # Gemini CLI extension instructions
 ├── .mcp.json                         # Standard Streamable HTTP MCP config
 ├── plugin.json                       # Portable agent plugin manifest
 ├── .claude-plugin/marketplace.json   # Claude Code plugin marketplace descriptor
