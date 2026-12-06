@@ -5,7 +5,7 @@
 <h1 align="center">BellyFed MCP</h1>
 
 <p align="center">
-  Connect AI assistants to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth 2.1.
+  Connect AI assistants to your BellyFed trips, prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth 2.1.
 </p>
 
 <p align="center">
@@ -37,8 +37,10 @@ BellyFed runs a hosted **Streamable HTTP** MCP server with **OAuth 2.1 (PKCE S25
 
 ## Use cases
 
-- **Review and check itineraries:** list saved trips, read day-by-day summaries, check a pasted plan for travel hours and pacing, or ask questions about a saved trip.
+- **Review and check itineraries:** list saved trips with direct BellyFed links, read day-by-day summaries, check a pasted plan for travel hours and pacing, ask questions about a saved trip, or draft new trips from prompts or itinerary screenshots.
 - **Coordinate shared trips:** add, move, or reorder stops, update shared prep lists, and undo recent changes safely.
+- **Upload private trip photos:** attach EXIF-stripped photos privately to a trip diary day and its Travel Book album after review.
+- **Create framed Trip Posters and Travel Books:** prepare structured artwork briefs, supply assistant-generated artwork for BellyFed framing and QR provenance (or fall back to BellyFed server rendering), confirm before committing, and read completion status.
 - **Track trip spending:** read trip spending summaries and log or undo reviewed trip expenses.
 - **Save private food records:** identify exact restaurant branches, review your own dish verdict, note, and photo, save privately, and undo if needed.
 - **Search places and dishes:** look up verified places and dishes without leaving your chat.
@@ -127,8 +129,8 @@ See [Other clients](docs/clients/other-clients.md) for Cursor Plugin Marketplace
 ## Security and privacy
 
 - **Explicit OAuth consent:** every requested permission is shown on `app.bellyfed.com/connect-app` before access is granted.
-- **Hard limits enforced server-side:** connected assistants can never make payments, publish public posts on your behalf, or call permissions you did not approve.
-- **Reviewed writes and Undo:** trip creation, trip expenses, and private food records use server-issued review tokens, explicit confirmation, idempotent retry safety, and Undo.
+- **Hard limits enforced server-side:** connected assistants can never make payments, publish public Food or trip social posts on your behalf, or call permissions you did not approve. Travel Books create a public `/b/{shortCode}` link only after explicit confirmation.
+- **Reviewed writes and Undo:** trip creation, trip photos, Trip Posters, Travel Books, trip expenses, and private food records use server-issued review tokens, explicit confirmation, idempotent retry safety, and Undo where supported.
 - **Instant revocation:** disconnect any assistant at [Connected Apps](https://app.bellyfed.com/settings/connected-apps); its next request is refused immediately while your saved BellyFed data stays intact.
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting.
@@ -141,11 +143,11 @@ Tool availability follows the OAuth scopes you approve.
 
 | Tool | Access | OAuth scope | Purpose |
 | --- | --- | --- | --- |
-| `get_my_trips` | Read | `bellyfed.trips.read` | List your saved trips |
+| `get_my_trips` | Read | `bellyfed.trips.read` | List your saved trips with direct `openTripUrl` links |
 | `get_trip_summary` | Read | `bellyfed.trips.read` | Summarize itinerary days, places, and nonfinancial activity |
 | `check_itinerary` | Read | `bellyfed.trips.read` | Check a pasted plan or saved trip for nights, travel hours, pacing, and spend |
 | `ask_trip` | Read (AI) | `bellyfed.trips.read` | Ask a question about a saved trip and its prep list |
-| `draft_trip_plan` | Preview | `bellyfed.trips.generate` | Draft a new trip plan for review before generation |
+| `draft_trip_plan` | Preview | `bellyfed.trips.generate` | Draft a new trip plan (including screenshot/photo itineraries on ChatGPT) for review |
 | `draft_checked_trip` | Preview | `bellyfed.trips.generate` | Prepare a private trip review from a pasted plan checked with `check_itinerary` |
 | `apply_trip_plan` | Write (reviewed) | `bellyfed.trips.generate` | Start trip generation or save a reviewed checked plan after explicit confirmation |
 | `get_trip_creation_status` | Read | `bellyfed.trips.read` | Check status of a reviewed trip creation request |
@@ -164,6 +166,27 @@ Tool availability follows the OAuth scopes you approve.
 | `reorder_trip_stop` | Write (Undo) | `bellyfed.trips.write` | Reorder stops within a trip day |
 | `apply_itinerary_day` | Write (Undo) | `bellyfed.trips.write` | Apply one accepted re-paced day from `check_itinerary` to a saved trip |
 | `undo_trip_change` | Write | `bellyfed.trips.write` | Undo a recent prep list or itinerary stop change |
+
+### Private trip photos
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `prepare_trip_photo` | Write | `bellyfed.trips.read`, `bellyfed.trips.write` | Stage one EXIF-stripped private trip photo upload |
+| `draft_trip_photo` | Preview | `bellyfed.trips.read`, `bellyfed.trips.write` | Preview binding a staged photo to a trip day, caption, and Book album |
+| `apply_trip_photo` | Write (reviewed) | `bellyfed.trips.read`, `bellyfed.trips.write` | Save a reviewed private photo into the trip diary and Book album |
+
+### Trip Posters & Travel Books
+
+| Tool | Access | OAuth scope | Purpose |
+| --- | --- | --- | --- |
+| `prepare_trip_poster_brief` | Read | `bellyfed.trips.read` | Return Trip Poster stops, aspect ratio, prompt, and framing rules |
+| `draft_trip_poster` | Preview | `bellyfed.trips.read`, `bellyfed.trips.generate` | Stage a private Trip Poster review with optional assistant artwork or server fallback |
+| `apply_trip_poster` | Write (reviewed) | `bellyfed.trips.read`, `bellyfed.trips.generate` | Composite official BellyFed frame and QR provenance or start server rendering |
+| `get_trip_poster_status` | Read | `bellyfed.trips.read` | Check Trip Poster progress and returned `mapId`, `imageUrl`, and `openTripUrl` |
+| `prepare_travel_book_brief` | Read | `bellyfed.trips.read` | Check poster readiness and return Travel Book cover/day briefs and public-link notice |
+| `draft_travel_book` | Preview | `bellyfed.trips.read`, `bellyfed.trips.generate` | Stage a Travel Book review (requires `publicBookConfirmed: true`) |
+| `apply_travel_book` | Write (reviewed) | `bellyfed.trips.read`, `bellyfed.trips.generate` | Typeset Travel Book pages/PDF or start server generation after confirmation |
+| `get_travel_book_status` | Read | `bellyfed.trips.read` | Check Travel Book progress and verified `bookUrl` |
 
 ### Trip spending
 
