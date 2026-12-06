@@ -25,9 +25,9 @@ BellyFed offers these OAuth scopes:
 
 - `bellyfed.profile.read` — read your display profile.
 - `bellyfed.places.read` — search public places and dishes.
-- `bellyfed.trips.read` — list trips, read summaries, prep lists, and ask trip questions.
-- `bellyfed.trips.write` — update prep lists and itinerary stops with Undo.
-- `bellyfed.trips.generate` — draft and generate new trips after confirmation.
+- `bellyfed.trips.read` — list trips with direct links, read summaries and prep lists, ask trip questions, and prepare Trip Poster or Travel Book briefs and status.
+- `bellyfed.trips.write` — update prep lists and itinerary stops with Undo, and upload reviewed private trip photos.
+- `bellyfed.trips.generate` — draft and generate new trips, Trip Posters, and Travel Books after confirmation.
 - `bellyfed.wallet.read` — read trip spending summaries.
 - `bellyfed.wallet.write` — add or undo reviewed trip expenses.
 - `bellyfed.vouches.read` — read your private food records and photos.

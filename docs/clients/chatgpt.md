@@ -15,12 +15,14 @@ Use BellyFed's hosted Streamable HTTP MCP server with OAuth.
 
 ## Try it
 
-- "Show my saved trips in BellyFed."
-- "Summarize my upcoming trip in BellyFed and list what is still unchecked on the prep list."
+- "Show my saved trips in BellyFed with links to open them."
+- "Create a private BellyFed trip from this itinerary screenshot."
+- "Add this travel photo to Day 1 of my BellyFed trip."
+- "Make a framed BellyFed Trip Poster and Travel Book for my trip."
 - "Help me save this food photo as a private record in BellyFed."
 
 ## Notes
 
-- ChatGPT handles native image attachments automatically for private food records (up to 8 MiB).
+- ChatGPT handles native image attachments automatically (up to 8 MiB) for itinerary screenshots (`draft_trip_plan`), private trip photos (`prepare_trip_photo`), Trip Poster artwork (`draft_trip_poster`), Travel Book artwork (`draft_travel_book`), and private food records (`prepare_private_vouch_photo`).
 - Start a new chat if you recently updated permissions so ChatGPT loads the refreshed tool catalog.
 - Manage or revoke access at [Connected Apps](https://app.bellyfed.com/settings/connected-apps).
