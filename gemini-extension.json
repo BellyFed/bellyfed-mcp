@@ -1,0 +1,14 @@
+{
+  "name": "bellyfed",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to your BellyFed trips, prep lists, trip spending, itinerary checks, place search, and private food records over OAuth.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "bellyfed": {
+      "httpUrl": "https://mcp.bellyfed.com/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
