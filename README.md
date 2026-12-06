@@ -150,7 +150,7 @@ Tool availability follows the OAuth scopes you approve.
 | `draft_trip_plan` | Preview | `bellyfed.trips.generate` | Draft a new trip plan (including screenshot/photo itineraries on ChatGPT) for review |
 | `draft_checked_trip` | Preview | `bellyfed.trips.generate` | Prepare a private trip review from a pasted plan checked with `check_itinerary` |
 | `apply_trip_plan` | Write (reviewed) | `bellyfed.trips.generate` | Start trip generation or save a reviewed checked plan after explicit confirmation |
-| `get_trip_creation_status` | Read | `bellyfed.trips.read` | Check status of a reviewed trip creation request |
+| `get_trip_creation_status` | Read | `bellyfed.trips.generate` | Check status of a reviewed trip creation request |
 | `get_trip_generation_status` | Read | `bellyfed.trips.read` | Check progress of an active itinerary generation job |
 
 ### Trip stops & shared prep lists
@@ -193,24 +193,24 @@ Tool availability follows the OAuth scopes you approve.
 | Tool | Access | OAuth scope | Purpose |
 | --- | --- | --- | --- |
 | `get_trip_spending` | Read | `bellyfed.wallet.read` | Read trip spending summary |
-| `draft_trip_expense` | Preview | `bellyfed.wallet.write` | Preview a new trip expense before saving |
-| `apply_trip_expense` | Write (reviewed) | `bellyfed.wallet.write` | Save or undo a reviewed trip expense |
-| `draft_trip_expense_undo` | Preview | `bellyfed.wallet.write` | Preview undoing a recent trip expense |
+| `draft_trip_expense` | Preview | `bellyfed.wallet.read`, `bellyfed.wallet.write` | Preview a new trip expense before saving |
+| `apply_trip_expense` | Write (reviewed) | `bellyfed.wallet.read`, `bellyfed.wallet.write` | Save or undo a reviewed trip expense |
+| `draft_trip_expense_undo` | Preview | `bellyfed.wallet.read`, `bellyfed.wallet.write` | Preview undoing a recent trip expense |
 | `get_trip_spending_action_status` | Read | `bellyfed.wallet.read` | Check status of a spending action |
 
 ### Private food records
 
 | Tool | Access | OAuth scope | Purpose |
 | --- | --- | --- | --- |
-| `search_vouch_places` | Read | `bellyfed.vouches.read` | Resolve an exact restaurant branch before saving |
+| `search_vouch_places` | Read | `bellyfed.places.read` | Resolve an exact restaurant branch before saving |
 | `get_my_food_vouches` | Read | `bellyfed.vouches.read` | List your private food records |
 | `get_private_vouch_photo` | Read | `bellyfed.vouches.read` | Retrieve the attached photo for a private food record |
 | `get_vouch_action_status` | Read | `bellyfed.vouches.read` | Check status of a private food action |
 | `get_vouch_web_handoff` | Read | `bellyfed.vouches.read` | Get a private preview link in BellyFed |
-| `draft_private_vouch` | Preview | `bellyfed.vouches.private.write` | Preview a private food verdict, note, or photo edit |
-| `apply_private_vouch` | Write (reviewed) | `bellyfed.vouches.private.write` | Save a reviewed private food record |
-| `prepare_private_vouch_photo` | Write | `bellyfed.vouches.private.write` | Prepare an original food photo attachment |
-| `undo_private_vouch` | Write | `bellyfed.vouches.private.write` | Undo a recent private food save |
+| `draft_private_vouch` | Preview | `bellyfed.vouches.read`, `bellyfed.vouches.private.write` | Preview a private food verdict, note, or photo edit |
+| `apply_private_vouch` | Write (reviewed) | `bellyfed.vouches.read`, `bellyfed.vouches.private.write` | Save a reviewed private food record |
+| `prepare_private_vouch_photo` | Write | `bellyfed.vouches.read`, `bellyfed.vouches.private.write` | Prepare an original food photo attachment |
+| `undo_private_vouch` | Write | `bellyfed.vouches.read`, `bellyfed.vouches.private.write` | Undo a recent private food save |
 
 ### Places, dishes & profile
 
