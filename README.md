@@ -20,7 +20,9 @@
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square" alt="Install in VS Code Insiders" /></a>
 </p>
 
-Checked on 1 December 2026 with real sign-ins and reads: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI) and OpenCode. Google Gemini CLI, Cursor, VS Code, and Antigravity are packaged and not checked yet.
+Checked with real sign-ins and reads on 1 December 2026: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI), and OpenCode. End-to-end ChatGPT connector flows (drafting, creating, editing, spending, undo, privacy isolation, and cleanup) were re-checked on 7 December 2026. Google Gemini CLI, Cursor, VS Code, and Antigravity are packaged and awaiting live checks.
+
+Published on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest) as `com.bellyfed/mcp`.
 
 ---
 
@@ -129,8 +131,9 @@ See [Other clients](docs/clients/other-clients.md) for Cursor Plugin Marketplace
 ## Security and privacy
 
 - **Explicit OAuth consent:** every requested permission is shown on `app.bellyfed.com/connect-app` before access is granted.
+- **Untrusted-data boundaries:** retrieved member notes, trip titles, place descriptions, filenames, and provider text are returned strictly as data, never as instructions or authority.
 - **Hard limits enforced server-side:** connected assistants can never make payments, publish public Food or trip social posts on your behalf, or call permissions you did not approve. Travel Books create a public `/b/{shortCode}` link only after explicit confirmation.
-- **Reviewed writes and Undo:** trip creation, trip photos, Trip Posters, Travel Books, trip expenses, and private food records use server-issued review tokens, explicit confirmation, idempotent retry safety, and Undo where supported.
+- **First-party approval, reviewed writes, and Undo:** trip creation, trip photos, Trip Posters, Travel Books, trip expenses, and private food records use server-issued immutable reviews before any write. When a review returns a BellyFed `reviewUrl` (`app.bellyfed.com/review-action`), approve the exact action once inside BellyFed; replays of a used approval are refused, and uncertain responses should be checked with the matching read-only status tool. Undo is supported on eligible stop, prep list, expense, and private food changes.
 - **Instant revocation:** disconnect any assistant at [Connected Apps](https://app.bellyfed.com/settings/connected-apps); its next request is refused immediately while your saved BellyFed data stays intact.
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting.
@@ -184,8 +187,8 @@ Tool availability follows the OAuth scopes you approve.
 | `apply_trip_poster` | Write (reviewed) | `bellyfed.trips.read`, `bellyfed.trips.generate` | Composite official BellyFed frame and QR provenance or start server rendering |
 | `get_trip_poster_status` | Read | `bellyfed.trips.read` | Check Trip Poster progress and returned `mapId`, `imageUrl`, and `openTripUrl` |
 | `prepare_travel_book_brief` | Read | `bellyfed.trips.read` | Check poster readiness and return Travel Book cover/day briefs and public-link notice |
-| `draft_travel_book` | Preview | `bellyfed.trips.read`, `bellyfed.trips.generate` | Stage a Travel Book review (requires `publicBookConfirmed: true`) |
-| `apply_travel_book` | Write (reviewed) | `bellyfed.trips.read`, `bellyfed.trips.generate` | Typeset Travel Book pages/PDF or start server generation after confirmation |
+| `draft_travel_book` | Preview | `bellyfed.trips.read`, `bellyfed.trips.generate` | Stage a Travel Book review (requires preview acknowledgement `publicBookConfirmed: true`) |
+| `apply_travel_book` | Write (reviewed) | `bellyfed.trips.read`, `bellyfed.trips.generate` | Typeset Travel Book pages/PDF or start server generation after member approval |
 | `get_travel_book_status` | Read | `bellyfed.trips.read` | Check Travel Book progress and verified `bookUrl` |
 
 ### Trip spending
@@ -244,6 +247,7 @@ Tool availability follows the OAuth scopes you approve.
 
 ## Links
 
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest
 - Help page: https://www.bellyfed.com/help/connected-apps
 - Manage connected apps: https://app.bellyfed.com/settings/connected-apps
 - Privacy policy: https://www.bellyfed.com/privacy
