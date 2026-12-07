@@ -1,0 +1,28 @@
+# BellyFed MCP
+
+> Hosted remote MCP server for BellyFed trips, itineraries, prep lists, trip spending, trip photos, Trip Posters, Travel Books, place search and private food records. Endpoint: https://mcp.bellyfed.com/mcp (Streamable HTTP, OAuth 2.1 with PKCE and Dynamic Client Registration). Nothing to build or run locally, no API key.
+
+Agents installing BellyFed: follow AGENTS.md. Use one path per client. In Claude Code, install the plugin (`claude plugin marketplace add BellyFed/bellyfed-mcp`, then `claude plugin install bellyfed@bellyfed-mcp`) and do not also run `claude mcp add`; the plugin already includes the server. Only the person can finish setup: they need an active BellyFed account and must approve the OAuth sign-in in their browser at app.bellyfed.com/connect-app (in Claude Code: new session, `/mcp`, pick `plugin:bellyfed:bellyfed`).
+
+## Install
+
+- [AGENTS.md](https://github.com/BellyFed/bellyfed-mcp/blob/main/AGENTS.md): install steps for AI agents, per client
+- [README](https://github.com/BellyFed/bellyfed-mcp/blob/main/README.md): overview, setup for every client, full tool list
+- [Claude guide](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/claude.md): Claude.ai, Claude Code, Claude desktop Code tab
+- [Codex guide](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/codex.md)
+- [Gemini CLI guide](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/gemini.md)
+- [Grok guide](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/grok.md)
+- [OpenCode guide](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/opencode.md)
+- [ChatGPT guide](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/chatgpt.md)
+- [Other clients](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/clients/other-clients.md): Cursor, VS Code, mcp-remote
+
+## Use
+
+- [BellyFed skill](https://github.com/BellyFed/bellyfed-mcp/blob/main/skills/bellyfed/SKILL.md): review, confirmation, Undo and safety rules for using the tools
+- [Troubleshooting](https://github.com/BellyFed/bellyfed-mcp/blob/main/docs/troubleshooting.md): OAuth discovery, callbacks, scopes, recovery
+
+## Optional
+
+- [Connected Apps help](https://www.bellyfed.com/help/connected-apps)
+- [Manage connected apps](https://app.bellyfed.com/settings/connected-apps)
+- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest)
