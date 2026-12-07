@@ -24,6 +24,20 @@ Checked with real sign-ins and reads on 1 December 2026: ChatGPT, Claude.ai, Cla
 
 Published on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest) as `com.bellyfed/mcp` · Setup guide: [bellyfed.com/mcp](https://www.bellyfed.com/mcp) ([Connected Apps help](https://www.bellyfed.com/help/connected-apps)).
 
+## For AI agents
+
+If someone pasted this URL and asked you to install BellyFed, use the one path for your client. Full step-by-step instructions are in [AGENTS.md](AGENTS.md).
+
+| Client | Do this |
+| --- | --- |
+| **Claude Code** (CLI and desktop Code tab) | Run `claude mcp list` and `claude plugin list` first. If BellyFed is not there, run `claude plugin marketplace add BellyFed/bellyfed-mcp` then `claude plugin install bellyfed@bellyfed-mcp`. The plugin already includes the server: **do not also run `claude mcp add`**. If a plain `bellyfed` server already exists, tell the person and remove the duplicate only if they agree. |
+| **Codex** | `codex mcp add bellyfed --url https://mcp.bellyfed.com/mcp` then `codex mcp login bellyfed` |
+| **Gemini CLI** | `gemini extensions install https://github.com/BellyFed/bellyfed-mcp` |
+| **Grok CLI** | `grok mcp add --transport http bellyfed https://mcp.bellyfed.com/mcp` |
+| **OpenCode** | `opencode mcp add --global --url https://mcp.bellyfed.com/mcp bellyfed`, add the [`scope` line](docs/clients/opencode.md), then `opencode mcp auth bellyfed` |
+
+**Only the person can finish the setup.** They need an active BellyFed account, and they must approve the OAuth sign-in in their browser at `app.bellyfed.com/connect-app`. An agent cannot start or complete this sign-in. In Claude Code, the person starts a new session, types `/mcp`, picks `plugin:bellyfed:bellyfed`, and approves. Tell them this before you finish; until they sign in, BellyFed's tools are unavailable.
+
 ---
 
 ## Remote MCP endpoint
@@ -66,18 +80,19 @@ See the [Codex guide](docs/clients/codex.md) for `--scopes`, `config.toml`, and 
 ### Claude (Claude.ai, Claude Desktop, Claude Code)
 
 - **Claude.ai:** open **Plugins → Add → Add custom connector** and enter `https://mcp.bellyfed.com/mcp`.
-- **Claude desktop app, Code tab:** add BellyFed with the Claude Code command below, then type `/mcp` in a Code session and sign in.
-- **Claude Code CLI:**
-
-```bash
-claude mcp add --transport http --scope user bellyfed https://mcp.bellyfed.com/mcp
-```
-
-- **Claude Code Plugin Marketplace (includes shared skill):**
+- **Claude Code CLI and the Claude desktop app's Code tab (recommended: plugin):** the plugin includes the BellyFed MCP server and BellyFed's review, confirmation, and Undo skill.
 
 ```bash
 claude plugin marketplace add BellyFed/bellyfed-mcp
 claude plugin install bellyfed@bellyfed-mcp
+```
+
+Then start a new session, type `/mcp`, pick `plugin:bellyfed:bellyfed`, and approve the sign-in in your browser.
+
+- **Alternative, server only (no skill):** use this instead of the plugin, never as well as it. Installing both gives you two copies of the same server.
+
+```bash
+claude mcp add --transport http --scope user bellyfed https://mcp.bellyfed.com/mcp
 ```
 
 See the [Claude guide](docs/clients/claude.md).
@@ -231,6 +246,8 @@ Tool availability follows the OAuth scopes you approve.
 ├── server.json                       # Official MCP Registry manifest
 ├── gemini-extension.json             # Google Gemini CLI extension manifest
 ├── GEMINI.md                         # Gemini CLI extension instructions
+├── AGENTS.md                         # Install instructions for AI agents
+├── llms.txt                          # Short index for LLMs and agents
 ├── .mcp.json                         # Standard Streamable HTTP MCP config
 ├── plugin.json                       # Portable agent plugin manifest
 ├── .claude-plugin/marketplace.json   # Claude Code plugin marketplace descriptor
