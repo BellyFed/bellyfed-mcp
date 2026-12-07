@@ -14,6 +14,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
 </p>
 
+<div align="center">
+
+[![MCP Badge](https://lobehub.com/badge/mcp/bellyfed-bellyfed-mcp)](https://lobehub.com/mcp/bellyfed-bellyfed-mcp)
+
+</div>
+
 <p align="center">
   <a href="https://cursor.com/en/install-mcp?name=bellyfed&config=eyJ1cmwiOiJodHRwczovL21jcC5iZWxseWZlZC5jb20vbWNwIn0%3D"><img src="https://img.shields.io/badge/Cursor-Install_Server-000000?style=flat-square" alt="Install in Cursor" /></a>
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square" alt="Install in VS Code" /></a>
