@@ -24,5 +24,6 @@ Use BellyFed's hosted Streamable HTTP MCP server with OAuth.
 ## Notes
 
 - ChatGPT handles native image attachments automatically (up to 8 MiB) for itinerary screenshots (`draft_trip_plan`), private trip photos (`prepare_trip_photo`), Trip Poster artwork (`draft_trip_poster`), Travel Book artwork (`draft_travel_book`), and private food records (`prepare_private_vouch_photo`).
+- When a reviewed action returns a BellyFed `reviewUrl`, open it on `app.bellyfed.com/review-action` to approve the exact draft once inside BellyFed before returning to ChatGPT to finish applying it.
 - Start a new chat if you recently updated permissions so ChatGPT loads the refreshed tool catalog.
 - Manage or revoke access at [Connected Apps](https://app.bellyfed.com/settings/connected-apps).
