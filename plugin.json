@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bellyfed",
-  "version": "1.0.0",
-  "description": "Connect your AI assistant to your BellyFed trips, prep lists, trip spending, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
+  "version": "1.0.1",
+  "description": "Create BellyFed trips and generate itineraries from text or screenshots, and manage prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
   "author": {
     "name": "BellyFed",
     "url": "https://www.bellyfed.com/"

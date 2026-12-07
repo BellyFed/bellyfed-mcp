@@ -5,7 +5,7 @@
 <h1 align="center">BellyFed MCP</h1>
 
 <p align="center">
-  Connect AI assistants to your BellyFed trips, prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth 2.1.
+  Create BellyFed trips and generate itineraries from prompts, pasted plans, or screenshots — and manage trips, prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth 2.1.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 Checked with real sign-ins and reads on 1 December 2026: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI), and OpenCode. End-to-end ChatGPT connector flows (drafting, creating, editing, spending, undo, privacy isolation, and cleanup) were re-checked on 7 December 2026. Google Gemini CLI, Cursor, VS Code, and Antigravity are packaged and awaiting live checks.
 
-Published on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest) as `com.bellyfed/mcp`.
+Published on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest) as `com.bellyfed/mcp` · Setup guide: [bellyfed.com/mcp](https://www.bellyfed.com/mcp) ([Connected Apps help](https://www.bellyfed.com/help/connected-apps)).
 
 ---
 
@@ -39,7 +39,8 @@ BellyFed runs a hosted **Streamable HTTP** MCP server with **OAuth 2.1 (PKCE S25
 
 ## Use cases
 
-- **Review and check itineraries:** list saved trips with direct BellyFed links, read day-by-day summaries, check a pasted plan for travel hours and pacing, ask questions about a saved trip, or draft new trips from prompts or itinerary screenshots.
+- **Create private trips and generate itineraries:** draft new private trips from a text prompt, a checked pasted itinerary, or itinerary screenshots/photos (with free cache-only previews), then create and generate the full day-by-day trip in BellyFed after in-app approval.
+- **Review and check itineraries:** list saved trips with direct BellyFed links, read day-by-day summaries, check a pasted plan or saved trip for travel hours, pacing, and spend, and ask questions about a saved trip.
 - **Coordinate shared trips:** add, move, or reorder stops, update shared prep lists, and undo recent changes safely.
 - **Upload private trip photos:** attach EXIF-stripped photos privately to a trip diary day and its Travel Book album after review.
 - **Create framed Trip Posters and Travel Books:** prepare structured artwork briefs, supply assistant-generated artwork for BellyFed framing and QR provenance (or fall back to BellyFed server rendering), confirm before committing, and read completion status.

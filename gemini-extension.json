@@ -1,7 +1,7 @@
 {
   "name": "bellyfed",
-  "version": "1.0.0",
-  "description": "Connect Gemini CLI to your BellyFed trips, prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
+  "version": "1.0.1",
+  "description": "Create BellyFed trips and generate itineraries from text or screenshots in Gemini CLI, and manage prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "bellyfed": {

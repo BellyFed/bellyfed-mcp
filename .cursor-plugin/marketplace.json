@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "bellyfed",
-      "description": "Connect Cursor to your BellyFed trips, prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
+      "description": "Create BellyFed trips and generate itineraries from text or screenshots in Cursor, and manage prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
       "author": {
         "name": "BellyFed"
       },
