@@ -159,6 +159,7 @@ Tool availability follows the OAuth scopes you approve.
 | `ask_trip` | Read (AI) | `bellyfed.trips.read` | Ask a question about a saved trip and its prep list |
 | `draft_trip_plan` | Preview | `bellyfed.trips.generate` | Draft a new trip plan (including screenshot/photo itineraries on ChatGPT) for review |
 | `draft_checked_trip` | Preview | `bellyfed.trips.generate` | Prepare a private trip review from a pasted plan checked with `check_itinerary` |
+| `draft_imported_trip` | Preview | `bellyfed.trips.generate` | Prepare a private trip review from your own day-by-day plan, read into real places, for approval inside BellyFed |
 | `apply_trip_plan` | Write (reviewed) | `bellyfed.trips.generate` | Start trip generation or save a reviewed checked plan after explicit confirmation |
 | `get_trip_creation_status` | Read | `bellyfed.trips.generate` | Check status of a reviewed trip creation request |
 | `get_trip_generation_status` | Read | `bellyfed.trips.read` | Check progress of an active itinerary generation job |

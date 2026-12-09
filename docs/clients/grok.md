@@ -32,7 +32,7 @@ grok mcp list
 grok mcp doctor bellyfed
 ```
 
-A healthy connection reports "handshake OK" and 46 tools.
+A healthy connection reports "handshake OK" and 47 tools.
 
 Or add it directly to `~/.grok/config.toml`:
 
