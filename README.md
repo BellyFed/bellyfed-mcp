@@ -5,7 +5,11 @@
 <h1 align="center">BellyFed MCP</h1>
 
 <p align="center">
-  Create BellyFed trips and generate itineraries from prompts, pasted plans, or screenshots — and manage trips, prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth 2.1.
+  <strong>Your personal concierge for good weekends and great trips.</strong>
+</p>
+
+<p align="center">
+  Plan food trips with your AI assistant: create and check itineraries, track trip spending, make Trip Posters and Travel Books, and keep private food notes. A hosted MCP server with OAuth 2.1, no local install.
 </p>
 
 <p align="center">
@@ -21,10 +25,18 @@
 </div>
 
 <p align="center">
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest"><img src="https://img.shields.io/badge/Official_MCP_Registry-com.bellyfed%2Fmcp-0f172a?style=flat-square" alt="Official MCP Registry: com.bellyfed/mcp" /></a>
+  <a href="https://glama.ai/mcp/servers/BellyFed/bellyfed-mcp"><img src="https://img.shields.io/badge/Glama-Listed-1e293b?style=flat-square" alt="BellyFed MCP on Glama" /></a>
+  <a href="https://geminicli.com/extensions/?name=bellyfed"><img src="https://img.shields.io/badge/Gemini_CLI-Extensions_gallery-334155?style=flat-square" alt="BellyFed in the Gemini CLI extensions gallery" /></a>
+</p>
+
+<p align="center">
   <a href="https://cursor.com/en/install-mcp?name=bellyfed&config=eyJ1cmwiOiJodHRwczovL21jcC5iZWxseWZlZC5jb20vbWNwIn0%3D"><img src="https://img.shields.io/badge/Cursor-Install_Server-000000?style=flat-square" alt="Install in Cursor" /></a>
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square" alt="Install in VS Code" /></a>
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=bellyfed&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.bellyfed.com%2Fmcp%22%7D&quality=insiders"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square" alt="Install in VS Code Insiders" /></a>
 </p>
+
+BellyFed MCP is a hosted remote Model Context Protocol server that lets an AI assistant work with your BellyFed account to plan food trips, check itineraries, track trip spending, make Trip Posters and Travel Books, search places and dishes, and save private food records. It connects over Streamable HTTP at `https://mcp.bellyfed.com/mcp` with OAuth 2.1 (PKCE S256), needs no local install, and requires an active BellyFed account. It exposes 47 tools.
 
 Checked with real sign-ins and reads on 1 December 2026: ChatGPT, Claude.ai, Claude Code, the Claude desktop app's Code tab, Codex, Grok (grok.com and Grok CLI), and OpenCode. End-to-end ChatGPT connector flows (drafting, creating, editing, spending, undo, privacy isolation, and cleanup) were re-checked on 7 December 2026. Google Gemini CLI, Cursor, VS Code, and Antigravity are packaged and awaiting live checks.
 
@@ -53,6 +65,30 @@ BellyFed runs a hosted **Streamable HTTP** MCP server with **OAuth 2.1 (PKCE S25
 - **Track trip spending:** read trip spending summaries and log or undo reviewed trip expenses.
 - **Save private food records:** identify exact restaurant branches, review your own dish verdict, note, and photo, save privately, and undo if needed.
 - **Search places and dishes:** look up verified places and dishes without leaving your chat.
+
+## Example prompts and sample answers
+
+*These answers are illustrative examples of how an assistant might respond. They are not real member data.*
+
+> Show my saved trips in BellyFed and summarize the next one.
+
+**Illustrative answer:** I found your saved trips and opened the next one using `get_my_trips` and `get_trip_summary`. Here is a day-by-day summary with a direct BellyFed link to the trip. This was read-only, so nothing in your account changed.
+
+> Check this three-day itinerary in BellyFed for travel hours and pacing.
+
+**Illustrative answer:** I ran your pasted plan through `check_itinerary`. It reports estimated travel hours for each day and flags the day that looks most crowded. Nothing was saved. If you want to change stops, I can propose edits, and you would approve them inside BellyFed.
+
+> Help me save this food photo as a private record in BellyFed.
+
+**Illustrative answer:** First I need the exact restaurant branch, so I used `search_vouch_places` to show the matching branches. Pick one, then give me your own verdict and note on the dish. I will prepare the record with `draft_private_vouch` and `apply_private_vouch`, and it is saved only after you approve it in BellyFed. You can undo it afterwards.
+
+> Draft a 3-day Penang food trip in BellyFed for me to approve.
+
+**Illustrative answer:** I prepared a draft preview with `draft_trip_plan`, with three days of stops built around food. Nothing exists in your account yet. To create it, open the single-use approval link inside BellyFed. I cannot book or pay for anything, so reservations and payments stay with you.
+
+> How much have I spent on my Tokyo trip in BellyFed so far?
+
+**Illustrative answer:** I read your trip spending with `get_trip_spending` and can summarize it by day or category. If you want to add an expense, I can prepare it with `draft_trip_expense` and `apply_trip_expense`, and it is logged only after you approve it in BellyFed. The expense can be undone. I only record spending and cannot make payments.
 
 ## Quick setup
 
@@ -118,6 +154,22 @@ opencode mcp auth bellyfed
 
 Before you sign in, add the `scope` line from the [OpenCode guide](docs/clients/opencode.md); without it OpenCode can only search places.
 
+### Cursor
+
+Use the **Install in Cursor** button at the top of this README to add BellyFed in one step, then sign in with OAuth when Cursor prompts you. The equivalent configuration points at the same remote endpoint:
+
+`@json
+{
+  "mcpServers": {
+    "bellyfed": {
+      "url": "https://mcp.bellyfed.com/mcp"
+    }
+  }
+}
+`@
+
+The repo also carries a Cursor plugin marketplace descriptor at `.cursor-plugin/marketplace.json`. Cursor is packaged and awaiting live checks.
+
 ### Cursor, VS Code, Antigravity & other MCP clients
 
 Click one of the install buttons above, or add this standard MCP configuration:
@@ -134,6 +186,19 @@ Click one of the install buttons above, or add this standard MCP configuration:
 ```
 
 See [Other clients](docs/clients/other-clients.md) for Cursor Plugin Marketplace, VS Code `.vscode/mcp.json`, and `mcp-remote` fallback for stdio-only clients.
+
+## Find BellyFed MCP
+
+| Directory | Link | What you get |
+| --- | --- | --- |
+| Official MCP Registry | [com.bellyfed/mcp](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest) | The canonical registry entry for the BellyFed MCP server, published as `com.bellyfed/mcp`. |
+| Glama | [glama.ai/mcp/servers/BellyFed/bellyfed-mcp](https://glama.ai/mcp/servers/BellyFed/bellyfed-mcp) | The BellyFed MCP server page on Glama. |
+| LobeHub | [lobehub.com/mcp/bellyfed-bellyfed-mcp](https://lobehub.com/mcp/bellyfed-bellyfed-mcp) | The BellyFed MCP listing on LobeHub. |
+| Gemini CLI extensions gallery | [geminicli.com/extensions/?name=bellyfed](https://geminicli.com/extensions/?name=bellyfed) | The BellyFed entry in the Gemini CLI extensions gallery. |
+| Server card | [server-card.json](https://mcp.bellyfed.com/.well-known/mcp/server-card.json) | Machine-readable server metadata, including the list of 47 tools. |
+| Setup guide and docs | [bellyfed.com/mcp](https://www.bellyfed.com/mcp) and [Connected Apps help](https://www.bellyfed.com/help/connected-apps) | Connection steps and how to review or revoke access. |
+| Website | [bellyfed.com](https://www.bellyfed.com/) | The BellyFed website. |
+| llms.txt | [bellyfed.com/llms.txt](https://www.bellyfed.com/llms.txt) | A plain-text summary of BellyFed for AI answer engines. |
 
 ## Security and privacy
 
@@ -251,6 +316,26 @@ Tool availability follows the OAuth scopes you approve.
 ├── SUPPORT.md
 └── LICENSE
 ```
+
+## FAQ
+
+### Is there an MCP server for travel and food trip planning?
+Yes. BellyFed MCP is a hosted MCP server at `https://mcp.bellyfed.com/mcp` that lets an AI assistant create and check food trip itineraries, track trip spending, make Trip Posters and Travel Books, search places and dishes, and save private food records. It is published on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bellyfed%2Fmcp/versions/latest) as `com.bellyfed/mcp`.
+
+### How do I connect BellyFed to ChatGPT, Claude, Codex, Cursor, Gemini CLI, or Grok?
+Add `https://mcp.bellyfed.com/mcp` as a remote MCP server with OAuth and approve the connection in BellyFed. The [Quick setup](#quick-setup) section covers ChatGPT, Codex, Claude, and Cursor. For Gemini CLI, see the [extensions gallery entry](https://geminicli.com/extensions/?name=bellyfed). For Grok and other clients, see the [setup guide](https://www.bellyfed.com/mcp).
+
+### Does BellyFed MCP need an account?
+Yes. You need an active BellyFed account before you approve a connection, and joining the waitlist alone does not create one. New members can sign up when daily places are open.
+
+### Can the assistant book or pay?
+No. Bookings, payments, and public Food or trip social posting are not included. The assistant can plan, check, and record, but it cannot reserve a table or make a payment.
+
+### Is my data private, and how do I disconnect an assistant?
+Every write needs a single-use approval opened inside BellyFed, and a Travel Book creates a public link only when you explicitly confirm public visibility. Trip photos are uploaded privately with EXIF data stripped. You can review or revoke any connected assistant at any time in [Connected Apps](https://app.bellyfed.com/settings/connected-apps).
+
+### What does it cost?
+BellyFed MCP needs no API key or local install. What your assistant can do follows the permissions you approve and your account's plan limits. See [bellyfed.com](https://www.bellyfed.com/) for plan details.
 
 ## Links
 
