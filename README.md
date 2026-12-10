@@ -5,6 +5,10 @@
 <h1 align="center">BellyFed MCP</h1>
 
 <p align="center">
+  <strong>Your personal concierge for good weekends and great trips.</strong>
+</p>
+
+<p align="center">
   Plan food trips with your AI assistant: create and check itineraries, track trip spending, make Trip Posters and Travel Books, and keep private food notes. A hosted MCP server with OAuth 2.1, no local install.
 </p>
 
