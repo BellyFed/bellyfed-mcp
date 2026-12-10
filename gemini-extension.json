@@ -1,7 +1,7 @@
 {
   "name": "bellyfed",
   "version": "1.0.1",
-  "description": "Create BellyFed trips and generate itineraries from text or screenshots in Gemini CLI, and manage prep lists, trip spending, itinerary checks, private trip photos, Trip Posters, Travel Books, place search, and private food records over OAuth.",
+  "description": "Hosted MCP server for food trip planning: create and check itineraries, track trip spending, make Trip Posters & Travel Books and keep private food notes from ChatGPT, Claude, Cursor, Gemini CLI, Grok & Codex. OAuth 2.1, 47 tools.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "bellyfed": {

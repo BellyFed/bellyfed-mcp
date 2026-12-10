@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.bellyfed/mcp",
   "title": "BellyFed",
-  "description": "Create and manage BellyFed trips, photos, posters, books, spending, prep lists, and food notes.",
+  "description": "Plan food trips with your AI assistant: itineraries, spending, Trip Posters, Travel Books, notes.",
   "repository": {
     "url": "https://github.com/BellyFed/bellyfed-mcp",
     "source": "github",
     "id": "1469635292"
   },
-  "websiteUrl": "https://www.bellyfed.com/help/connected-apps",
+  "websiteUrl": "https://www.bellyfed.com/",
   "icons": [
     {
       "src": "https://app.bellyfed.com/assets/brand/identity/bellyfed-logo.png",
@@ -18,7 +18,7 @@
       ]
     }
   ],
-  "version": "1.0.2",
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
