@@ -7,7 +7,7 @@
     "name": "BellyFed",
     "url": "https://www.bellyfed.com/"
   },
-  "homepage": "https://www.bellyfed.com/help/connected-apps",
+  "homepage": "https://www.bellyfed.com/",
   "mcpServers": "./.mcp.json",
   "skills": [
     "./skills/bellyfed/SKILL.md"
