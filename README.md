@@ -45,7 +45,7 @@ BellyFed runs a hosted **Streamable HTTP** MCP server with **OAuth 2.1 (PKCE S25
 
 ## Use cases
 
-- **Create private trips and generate itineraries:** draft new private trips from a text prompt, a checked pasted itinerary, or itinerary screenshots/photos (with free cache-only previews), then create and generate the full day-by-day trip in BellyFed after in-app approval.
+- **Create private trips and generate itineraries:** draft new private trips from a text prompt, a checked pasted itinerary, or itinerary screenshots/photos (reading screenshots uses your BellyFed AI allowance), then create and generate the full day-by-day trip in BellyFed after in-app approval.
 - **Review and check itineraries:** list saved trips with direct BellyFed links, read day-by-day summaries, check a pasted plan or saved trip for travel hours, pacing, and spend, and ask questions about a saved trip.
 - **Coordinate shared trips:** add, move, or reorder stops, update shared prep lists, and undo recent changes safely.
 - **Upload private trip photos:** attach EXIF-stripped photos privately to a trip diary day and its Travel Book album after review.

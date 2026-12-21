@@ -12,4 +12,4 @@
 
 Please do not open a public GitHub issue for security vulnerabilities.
 
-Report security issues directly through [BellyFed Contact](https://www.bellyfed.com/contact) with steps to reproduce and affected endpoints or client flows. We acknowledge reports promptly and coordinate fixes before public disclosure.
+Report security issues privately through [GitHub private vulnerability reporting](https://github.com/BellyFed/bellyfed-mcp/security/advisories/new), with steps to reproduce and the affected endpoints or client flows. If you cannot use GitHub, use [BellyFed Contact](https://www.bellyfed.com/contact). We acknowledge reports promptly and coordinate fixes before public disclosure.

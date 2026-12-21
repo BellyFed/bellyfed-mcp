@@ -55,14 +55,14 @@ Some hosts expect `"type": "http"` instead of `"type": "streamable-http"`:
 
 ## Stdio-only clients (`mcp-remote` bridge)
 
-If your client only supports local stdio MCP servers or does not support remote OAuth yet, use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+If your client only supports local stdio MCP servers or does not support remote OAuth yet, use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote). The examples pin version `0.19.0`, which has npm build provenance and no install scripts. Pin a version you have checked rather than taking the newest release:
 
 ```json
 {
   "mcpServers": {
     "bellyfed": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.bellyfed.com/mcp"]
+      "args": ["-y", "mcp-remote@0.19.0", "https://mcp.bellyfed.com/mcp"]
     }
   }
 }
