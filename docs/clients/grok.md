@@ -49,7 +49,7 @@ Any bot runtime that implements MCP Streamable HTTP plus OAuth 2.1 (PKCE + Dynam
 If a specific CLI or bot runtime supports stdio MCP servers but does not complete browser OAuth itself, bridge it with `mcp-remote`:
 
 ```bash
-grok mcp add bellyfed -- npx -y mcp-remote https://mcp.bellyfed.com/mcp
+grok mcp add bellyfed -- npx -y mcp-remote@0.19.0 https://mcp.bellyfed.com/mcp
 ```
 
 ## Notes
